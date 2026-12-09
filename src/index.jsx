@@ -10,6 +10,7 @@ import {
   APP_INIT_ERROR, APP_READY, initialize, mergeConfig,
   subscribe,
 } from '@edx/frontend-platform';
+import { getLocale } from '@edx/frontend-platform/i18n';
 import { AppProvider } from '@edx/frontend-platform/react';
 
 import Head from './components/Head/Head';
@@ -27,6 +28,8 @@ initRobboErrors({ app: 'discussions' });
 
 const rootNode = createRoot(document.getElementById('root'));
 subscribe(APP_READY, () => {
+  // index.html ships lang="en-us"; screen readers and browser translation need the real UI language.
+  document.documentElement.lang = getLocale();
   rootNode.render(
     <StrictMode>
       <AppProvider store={store}>
