@@ -6,6 +6,7 @@
  */
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import { AppContext } from '@edx/frontend-platform/react';
 
 // Robbo stack profile of this branch (online / skill / courses); each profile branch keeps its own value.
