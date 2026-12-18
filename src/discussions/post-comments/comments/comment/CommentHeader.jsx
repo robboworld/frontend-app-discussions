@@ -10,6 +10,7 @@ import { useAlertBannerVisible } from '../../../data/hooks';
 
 const CommentHeader = ({
   author,
+  anonymousPost,
   authorLabel,
   abuseFlagged,
   closed,
@@ -40,6 +41,7 @@ const CommentHeader = ({
         />
         <AuthorLabel
           author={author}
+          anonymousPost={anonymousPost}
           authorLabel={authorLabel}
           labelColor={colorClass && `text-${colorClass}`}
           linkToProfile
@@ -53,6 +55,7 @@ const CommentHeader = ({
 
 CommentHeader.propTypes = {
   author: PropTypes.string.isRequired,
+  anonymousPost: PropTypes.bool,
   authorLabel: PropTypes.string,
   abuseFlagged: PropTypes.bool.isRequired,
   closed: PropTypes.bool,
@@ -64,6 +67,7 @@ CommentHeader.propTypes = {
 };
 
 CommentHeader.defaultProps = {
+  anonymousPost: false,
   authorLabel: null,
   closed: undefined,
   lastEdit: null,

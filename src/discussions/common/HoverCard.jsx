@@ -14,6 +14,7 @@ import { useIntl } from '@edx/frontend-platform/i18n';
 import { ThreadType } from '../../data/constants';
 import { useHasLikePermission, useUserPostingEnabled } from '../data/hooks';
 import PostCommentsContext from '../post-comments/postCommentsContext';
+import messages from '../posts/post/messages';
 import ActionsDropdown from './ActionsDropdown';
 import DiscussionContext from './context';
 
@@ -76,7 +77,7 @@ const HoverCard = ({
               }}
               className={['endorse', 'unendorse'].includes(endorseIcons.id) ? 'text-dark-500' : 'text-success-500'}
               size="sm"
-              alt="Endorse"
+              alt={intl.formatMessage(endorseIcons.label)}
             />
           </OverlayTrigger>
         </div>
@@ -86,7 +87,7 @@ const HoverCard = ({
           src={voted ? ThumbUpFilled : ThumbUpOutline}
           iconAs={Icon}
           size="sm"
-          alt="Like"
+          alt={intl.formatMessage(voted ? messages.removeLike : messages.like)}
           disabled={!userHasLikePermission}
           iconClassNames="like-icon-dimensions"
           onClick={(e) => {
@@ -101,7 +102,7 @@ const HoverCard = ({
             src={following ? StarFilled : StarOutline}
             iconAs={Icon}
             size="sm"
-            alt="Follow"
+            alt={intl.formatMessage(following ? messages.unFollow : messages.follow)}
             iconClassNames="follow-icon-dimensions"
             onClick={(e) => {
               e.preventDefault();

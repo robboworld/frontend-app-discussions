@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import MockAdapter from 'axios-mock-adapter';
 import { IntlProvider } from 'react-intl';
 
@@ -21,12 +21,13 @@ let store;
 let axiosMock;
 let container;
 
-function renderComponent(author, authorLabel, linkToProfile, labelColor, enableInContextSidebar) {
+function renderComponent(author, authorLabel, linkToProfile, labelColor, enableInContextSidebar, anonymousPost = false) {
   const wrapper = render(
     <IntlProvider locale="en">
       <AppProvider store={store}>
         <DiscussionContext.Provider value={{ courseId, enableInContextSidebar }}>
           <AuthorLabel
+            anonymousPost={anonymousPost}
             author={author}
             authorLabel={authorLabel}
             linkToProfile={linkToProfile}
@@ -57,6 +58,22 @@ describe('Author label', () => {
     });
     axiosMock.onGet(`${courseConfigApiUrl}${courseId}/settings`).reply(200, {});
     await executeThunk(fetchCourseConfig(courseId), store.dispatch, store.getState);
+  });
+
+  it('explains the anonymous badge on hover and keyboard focus', async () => {
+    renderComponent('test_author', null, false, '', false, true);
+    const badge = screen.getByText('Anonymous post');
+    expect(badge).toHaveAttribute('tabindex', '0');
+    fireEvent.mouseOver(badge);
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('hide their name');
+    fireEvent.mouseOut(badge);
+    fireEvent.focus(badge);
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('Your role');
+  });
+
+  it('does not mark ordinary posts as anonymous', () => {
+    renderComponent('test_author', null, false, '');
+    expect(screen.queryByText('Anonymous post')).not.toBeInTheDocument();
   });
 
   describe.each([

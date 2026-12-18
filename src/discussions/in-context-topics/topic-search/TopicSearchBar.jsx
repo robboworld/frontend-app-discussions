@@ -36,6 +36,11 @@ const TopicSearchBar = () => {
 
   return (
     <SearchField.Advanced
+      screenReaderText={{
+        label: intl.formatMessage(postsMessages.search, { page: 'topics' }),
+        submitButton: intl.formatMessage(postsMessages.submitSearch),
+        clearButton: intl.formatMessage(postsMessages.clearSearch),
+      }}
       onClear={onClear}
       onChange={onChange}
       onSubmit={onSubmit}

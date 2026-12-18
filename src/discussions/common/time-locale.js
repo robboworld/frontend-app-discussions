@@ -1,5 +1,11 @@
-// eslint-disable-next-line no-unused-vars
+import ru from 'timeago.js/lib/lang/ru';
+import { getLocale } from '@edx/frontend-platform/i18n';
+
 export default function timeLocale(number, index, totalSec) {
+  if (getLocale()?.toLowerCase().startsWith('ru')) {
+    return ru(number, index, totalSec);
+  }
+
   return [
     ['just now', 'right now'],
     ['%ss', 'in %s seconds'],

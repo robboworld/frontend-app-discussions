@@ -22,7 +22,7 @@ import {
 import selectCourseCohorts from '../../cohorts/data/selectors';
 import fetchCourseCohorts from '../../cohorts/data/thunks';
 import DiscussionContext from '../../common/context';
-import { selectUserHasModerationPrivileges, selectUserIsGroupTa } from '../../data/selectors';
+import { selectUserHasModerationPrivileges, selectUserIsGroupTa, selectUserIsStaff } from '../../data/selectors';
 import {
   setCohortFilter, setPostsTypeFilter, setSortedBy, setStatusFilter,
 } from '../data';
@@ -67,6 +67,7 @@ const PostFilterBar = () => {
   const { courseId } = useParams();
   const { page } = useContext(DiscussionContext);
   const userHasModerationPrivileges = useSelector(selectUserHasModerationPrivileges);
+  const userIsStaff = useSelector(selectUserIsStaff);
   const userIsGroupTa = useSelector(selectUserIsGroupTa);
   const currentSorting = useSelector(selectThreadSorting());
   const currentFilters = useSelector(selectThreadFilters());
@@ -157,7 +158,7 @@ const PostFilterBar = () => {
             >
               <ActionItem
                 id="all-groups"
-                label="All groups"
+                label={intl.formatMessage(messages.allGroups)}
                 value=""
                 selected={currentFilters.cohort}
               />
@@ -175,7 +176,7 @@ const PostFilterBar = () => {
         )}
       </>
     )
-  ), [cohorts, currentFilters.cohort, handleSortFilterChange, status, userHasModerationPrivileges]);
+  ), [cohorts, currentFilters.cohort, handleSortFilterChange, intl, status, userHasModerationPrivileges]);
 
   return (
     <Collapsible.Advanced
@@ -257,7 +258,7 @@ const PostFilterBar = () => {
                   selected={currentFilters.status}
                 />
               )}
-              {(userHasModerationPrivileges || userIsGroupTa) && (
+              {(userHasModerationPrivileges || userIsGroupTa || userIsStaff) && (
                 <ActionItem
                   id="status-reported"
                   label={intl.formatMessage(messages.filterReported)}

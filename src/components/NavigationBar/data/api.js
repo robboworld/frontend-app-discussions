@@ -12,6 +12,7 @@ function normalizeCourseHomeCourseMetadata(metadata) {
     tabs: data.tabs.map(tab => ({
       slug: tab.tabId === 'courseware' ? 'outline' : tab.tabId,
       title: tab.title,
+      ...(tab.pendingReports !== undefined && { pendingReports: tab.pendingReports }),
       url: tab.url,
     })),
     isMasquerading: data.originalUserIsStaff && !data.isStaff,

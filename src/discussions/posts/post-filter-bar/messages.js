@@ -1,6 +1,11 @@
 import { defineMessages } from '@edx/frontend-platform/i18n';
 
 const messages = defineMessages({
+  allGroups: {
+    id: 'discussions.posts.filter.allGroups',
+    defaultMessage: 'All groups',
+    description: 'Filter that includes posts from every group',
+  },
   allPosts: {
     id: 'discussions.posts.filter.showALl',
     defaultMessage: 'Show all',

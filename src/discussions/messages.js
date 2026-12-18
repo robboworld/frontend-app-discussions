@@ -168,6 +168,16 @@ const messages = defineMessages({
     defaultMessage: 'Load more posts',
     description: 'Text on button for loading more posts by a user',
   },
+  anonymousPostHint: {
+    id: 'discussions.post.anonymous.hint',
+    defaultMessage: 'The author chose to hide their name from other learners. Your role lets you see it.',
+    description: 'Explains why a privileged reader can see an anonymous author.',
+  },
+  anonymousPostBadge: {
+    id: 'discussions.post.anonymous.badge',
+    defaultMessage: 'Anonymous post',
+    description: 'Shown beside a name visible only to privileged readers',
+  },
   anonymous: {
     id: 'discussions.post.anonymous.author',
     defaultMessage: 'anonymous',

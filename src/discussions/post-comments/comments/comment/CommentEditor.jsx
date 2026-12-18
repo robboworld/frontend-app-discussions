@@ -27,6 +27,7 @@ import { extractContent, formikCompatibleHandler, isFormikFieldInvalid } from '.
 import { useDraftContent } from '../../data/hooks';
 import { setDraftComments, setDraftResponses } from '../../data/slices';
 import { addComment, editComment } from '../../data/thunks';
+import formatReason from '../../../common/formatReason';
 import messages from '../../messages';
 
 const CommentEditor = ({
@@ -180,7 +181,7 @@ const CommentEditor = ({
                   code,
                   label,
                 }) => (
-                  <option key={code} value={code}>{label}</option>
+                  <option key={code} value={code}>{formatReason(intl, label)}</option>
                 ))}
               </Form.Control>
               <FormikErrorFeedback name="editReasonCode" />

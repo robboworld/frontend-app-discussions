@@ -25,13 +25,22 @@ const CourseTabsNavigation = () => {
             className="nav-underline-tabs"
             aria-label={intl.formatMessage(messages.courseMaterial)}
           >
-            {tabs.map(({ url, title, slug }) => (
+            {tabs.map(({ url, title, slug, pendingReports }) => (
               <a
                 key={slug}
                 className={classNames('nav-item flex-shrink-0 nav-link', { active: slug === 'discussion' })}
                 href={url}
               >
                 {getLocalizedCourseTabTitle(intl.formatMessage, slug, title)}
+                {slug === 'discussion' && pendingReports > 0 && (
+                  <span
+                    className="badge badge-danger rounded-pill ml-1"
+                    title={intl.formatMessage(messages.pendingReports, { count: pendingReports })}
+                  >
+                    <span aria-hidden="true">{pendingReports}</span>
+                    <span className="sr-only">{intl.formatMessage(messages.pendingReports, { count: pendingReports })}</span>
+                  </span>
+                )}
               </a>
             ))}
           </Tabs>

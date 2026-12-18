@@ -49,6 +49,7 @@ import {
 import { hidePostEditor } from '../data';
 import { selectThread } from '../data/selectors';
 import { createNewThread, fetchThread, updateExistingThread } from '../data/thunks';
+import formatReason from '../../common/formatReason';
 import messages from './messages';
 import PostTypeCard from './PostTypeCard';
 
@@ -80,6 +81,8 @@ const PostEditor = ({
   const { editReasons } = useSelector(selectModerationSettings);
   const userIsStaff = useSelector(selectUserIsStaff);
   const archivedTopics = useSelector(selectArchivedTopics);
+  const canBrowseArchive = enableInContext && (userIsStaff || userIsGroupTa || userHasModerationPrivileges);
+  const showArchiveHelp = canBrowseArchive && !enableInContextSidebar;
   const postEditorId = `post-editor-${editExisting ? postId : 'new'}`;
 
   const canDisplayEditReason = (editExisting
@@ -286,7 +289,7 @@ const PostEditor = ({
               value={values.topic}
               onChange={handleChange}
               onBlur={handleBlur}
-              aria-describedby="topicAreaInput"
+              aria-describedby={showArchiveHelp ? 'topicArchiveHelp' : undefined}
               floatingLabel={intl.formatMessage(messages.topicArea)}
               disabled={enableInContextSidebar}
             >
@@ -313,14 +316,14 @@ const PostEditor = ({
                       </optgroup>
                     ))
                   ))}
-                  {(userIsStaff || userIsGroupTa || userHasModerationPrivileges) && (
-                  <optgroup label={intl.formatMessage(messages.archivedTopics)}>
-                    {archivedTopics.map(topic => (
-                      <option key={topic.id} value={topic.id}>
-                        {topic.name || intl.formatMessage(messages.unnamedSubTopics)}
-                      </option>
-                    ))}
-                  </optgroup>
+                  {canBrowseArchive && archivedTopics.length > 0 && (
+                    <optgroup label={intl.formatMessage(messages.archivedTopics)}>
+                      {archivedTopics.map(topic => (
+                        <option key={topic.id} value={topic.id}>
+                          {topic.name || intl.formatMessage(messages.unnamedSubTopics)}
+                        </option>
+                      ))}
+                    </optgroup>
                   )}
                 </>
               ) : (
@@ -338,6 +341,11 @@ const PostEditor = ({
                 ))
               )}
             </Form.Control>
+            {showArchiveHelp && (
+              <small id="topicArchiveHelp" className="d-block mt-1 text-muted">
+                {intl.formatMessage(archivedTopics.length ? messages.archiveHelp : messages.emptyArchiveHelp)}
+              </small>
+            )}
           </Form.Group>
           {canSelectCohort(values.topic) && (
           <Form.Group className="w-100 ml-3 mb-0">
@@ -399,7 +407,7 @@ const PostEditor = ({
             >
               <option key="empty" value="">---</option>
               {editReasons.map(({ code, label }) => (
-                <option key={code} value={code}>{label}</option>
+                <option key={code} value={code}>{formatReason(intl, label)}</option>
               ))}
             </Form.Control>
             <FormikErrorFeedback name="editReasonCode" />

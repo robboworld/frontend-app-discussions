@@ -82,6 +82,7 @@ PostAvatar.defaultProps = {
 const PostHeader = ({
   abuseFlagged,
   author,
+  anonymousPost,
   authorLabel,
   closed,
   createdAt,
@@ -126,6 +127,7 @@ const PostHeader = ({
           )}
           <AuthorLabel
             author={author || intl.formatMessage(messages.anonymous)}
+            anonymousPost={anonymousPost}
             authorLabel={authorLabel}
             labelColor={authorLabelColor && `text-${authorLabelColor}`}
             linkToProfile
@@ -142,6 +144,7 @@ PostHeader.propTypes = {
   preview: PropTypes.bool,
   hasEndorsed: PropTypes.bool.isRequired,
   postType: PropTypes.string.isRequired,
+  anonymousPost: PropTypes.bool,
   authorLabel: PropTypes.string,
   author: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
@@ -154,6 +157,7 @@ PostHeader.propTypes = {
 };
 
 PostHeader.defaultProps = {
+  anonymousPost: false,
   authorLabel: null,
   preview: false,
   abuseFlagged: false,

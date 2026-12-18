@@ -1,6 +1,7 @@
 import { camelCaseObject } from '@edx/frontend-platform';
 import { logError } from '@edx/frontend-platform/logging';
 
+import { refreshReportCount } from '../../../components/NavigationBar/data/thunks';
 import { describeError } from '../../../robbo-errors';
 import { getHttpErrorStatus } from '../../utils';
 import {
@@ -131,6 +132,9 @@ export function editComment(commentId, comment) {
       dispatch(updateCommentRequest({ commentId }));
       const data = await updateComment(commentId, comment);
       dispatch(updateCommentSuccess(camelCaseObject(data)));
+      if (comment.flagged !== undefined) {
+        dispatch(refreshReportCount());
+      }
       return null;
     } catch (error) {
       if (getHttpErrorStatus(error) === 403) {
@@ -178,6 +182,7 @@ export function removeComment(commentId, threadId) {
         commentId,
         threadId,
       }));
+      dispatch(refreshReportCount());
     } catch (error) {
       if (getHttpErrorStatus(error) === 403) {
         dispatch(deleteCommentDenied());

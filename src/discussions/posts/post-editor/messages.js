@@ -166,6 +166,14 @@ const messages = defineMessages({
     defaultMessage: 'Thread not found',
     description: 'message to show on screen if the request thread is not found in course',
   },
+  archiveHelp: {
+    id: 'discussions.post.editor.archiveHelp',
+    defaultMessage: 'Archived is a section heading. Select a topic listed under it.',
+  },
+  emptyArchiveHelp: {
+    id: 'discussions.post.editor.emptyArchiveHelp',
+    defaultMessage: 'Archived is a section heading. There are no archived topics to choose from yet.',
+  },
   archivedTopics: {
     id: 'discussions.topics.archived.label',
     defaultMessage: 'Archived',

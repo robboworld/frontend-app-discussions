@@ -9,11 +9,16 @@ import {
   fetchTabSuccess,
 } from './slice';
 
-export default function fetchTab(courseId) {
-  return async (dispatch) => {
-    dispatch(fetchTabRequest({ courseId }));
+export default function fetchTab(courseId, { background = false } = {}) {
+  return async (dispatch, getState) => {
+    if (!background) {
+      dispatch(fetchTabRequest({ courseId }));
+    }
     try {
       const courseHomeCourseMetadata = await getCourseHomeCourseMetadata(courseId);
+      if (background && getState().courseTabs.courseId !== courseId) {
+        return;
+      }
       if (!courseHomeCourseMetadata.courseAccess.hasAccess) {
         dispatch(fetchTabDenied({ courseId }));
       } else {
@@ -27,12 +32,25 @@ export default function fetchTab(courseId) {
         }));
       }
     } catch (e) {
+      if (background) {
+        logError(e);
+        return;
+      }
       if (getHttpErrorStatus(e) === 403) {
         dispatch(fetchTabDenied({ courseId }));
       } else {
         dispatch(fetchTabFailure({ courseId }));
       }
       logError(e);
+    }
+  };
+}
+
+export function refreshReportCount() {
+  return (dispatch, getState) => {
+    const { courseId, tabs } = getState().courseTabs;
+    if (courseId && tabs.some(tab => tab.pendingReports !== undefined)) {
+      dispatch(fetchTab(courseId, { background: true }));
     }
   };
 }
