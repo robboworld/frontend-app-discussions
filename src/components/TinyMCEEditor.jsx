@@ -11,6 +11,7 @@ import { useIntl } from '@edx/frontend-platform/i18n';
 
 import { MAX_UPLOAD_FILE_SIZE } from '../data/constants';
 import messages from '../discussions/messages';
+import ruEditor from './robboTinyMceRu';
 import { uploadFile } from '../discussions/posts/data/api';
 import { describeCode, describeError, inlineText } from '../robbo-errors';
 
@@ -53,15 +54,22 @@ const TinyMCEEditor = (props) => {
   const enableInContextSidebar = Boolean(new URLSearchParams(locationObj.search).get('inContextSidebar') !== null);
 
   /* istanbul ignore next */
+  const language = intl.locale.toLowerCase().startsWith('ru') ? 'ru' : undefined;
+  if (language && !tinymce.util.I18n.hasCode(language)) {
+    tinymce.addI18n(language, ruEditor);
+  }
+
   const setup = useCallback((editor) => {
     editor.ui.registry.addButton('openedx_code', {
       icon: 'sourcecode',
+      tooltip: 'Insert/edit code sample',
       onAction: () => {
         editor.execCommand('CodeSample');
       },
     });
     editor.ui.registry.addButton('openedx_html', {
       text: 'HTML',
+      tooltip: 'Source code',
       onAction: () => {
         editor.execCommand('mceCodeEditor');
       },
@@ -131,6 +139,7 @@ const TinyMCEEditor = (props) => {
     <>
       <Editor
         init={{
+          language,
           skin: false,
           menubar: false,
           branding: false,

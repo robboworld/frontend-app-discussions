@@ -15,31 +15,28 @@ const defaultSanitizeOptions = {
 const HTMLLoader = ({
   htmlNode, componentId, cssClassName, testId, delay,
 }) => {
-  const sanitizedMath = DOMPurify.sanitize(htmlNode, { ...defaultSanitizeOptions });
   const previewRef = useRef(null);
   const debouncedPostContent = useDebounce(htmlNode, delay);
 
   useEffect(() => {
-    let promise = Promise.resolve(); // Used to hold chain of typesetting calls
-
-    function typeset(code) {
-      promise = promise.then(() => {
-        if (typeof window?.MathJax !== 'undefined' && typeof window?.MathJax.startup !== 'undefined') {
-          window.MathJax.startup.defaultPageReady().then((window.MathJax?.typesetPromise(code())));
-        }
-        return null;
-      })
-        .catch((err) => logError(`Typeset failed: ${err.message}`));
-      return promise;
+    const element = previewRef.current;
+    if (!element) {
+      return undefined;
     }
-
-    if (debouncedPostContent) {
-      typeset(() => {
-        if (previewRef.current !== null && typeof window?.MathJax !== 'undefined') {
-          previewRef.current.innerHTML = sanitizedMath;
-        }
-      });
+    // Render sanitized text immediately, even when the optional MathJax CDN is offline.
+    element.innerHTML = DOMPurify.sanitize(debouncedPostContent || '', defaultSanitizeOptions);
+    const math = window.MathJax;
+    if (!debouncedPostContent || !math?.startup?.promise) {
+      return undefined;
     }
+    let cancelled = false;
+    math.startup.promise
+      .then(() => (cancelled ? undefined : math.typesetPromise([element])))
+      .catch(logError);
+    return () => {
+      cancelled = true;
+      math.typesetClear?.([element]);
+    };
   }, [debouncedPostContent]);
 
   return (

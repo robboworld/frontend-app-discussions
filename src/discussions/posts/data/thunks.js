@@ -4,6 +4,7 @@ import { logError } from '@edx/frontend-platform/logging';
 import {
   PostsStatusFilter, ThreadType,
 } from '../../../data/constants';
+import { refreshReportCount } from '../../../components/NavigationBar/data/thunks';
 import { describeError } from '../../../robbo-errors';
 import { getHttpErrorStatus } from '../../utils';
 import {
@@ -275,6 +276,9 @@ export function updateExistingThread(threadId, {
         closeReasonCode,
       });
       dispatch(updateThreadSuccess(camelCaseObject(data)));
+      if (flagged !== undefined) {
+        dispatch(refreshReportCount());
+      }
       return null;
     } catch (error) {
       if (getHttpErrorStatus(error) === 403) {
@@ -295,6 +299,7 @@ export function removeThread(threadId) {
       dispatch(deleteThreadRequest({ threadId }));
       await deleteThread(threadId);
       dispatch(deleteThreadSuccess({ threadId }));
+      dispatch(refreshReportCount());
     } catch (error) {
       if (getHttpErrorStatus(error) === 403) {
         dispatch(deleteThreadDenied());

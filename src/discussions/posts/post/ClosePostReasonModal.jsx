@@ -14,6 +14,7 @@ import { useSelector } from 'react-redux';
 import { useIntl } from '@edx/frontend-platform/i18n';
 
 import { selectModerationSettings } from '../../data/selectors';
+import formatReason from '../../common/formatReason';
 import messages from './messages';
 
 const ClosePostReasonModal = ({
@@ -71,7 +72,7 @@ const ClosePostReasonModal = ({
           >
             <option key="empty" value="">---</option>
             {postCloseReasons.map(({ code, label }) => (
-              <option key={code} value={code}>{label}</option>
+              <option key={code} value={code}>{formatReason(intl, label)}</option>
             ))}
           </Form.Control>
         </Form.Group>

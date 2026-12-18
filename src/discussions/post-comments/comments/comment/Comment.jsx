@@ -42,7 +42,7 @@ const Comment = ({
   const comment = useSelector(selectCommentOrResponseById(commentId));
   const {
     id, parentId, childCount, abuseFlagged, endorsed, threadId, endorsedAt, endorsedBy, endorsedByLabel, renderedBody,
-    voted, following, voteCount, authorLabel, author, createdAt, lastEdit, rawBody, closed, closedBy, closeReason,
+    voted, following, voteCount, authorLabel, anonymous, anonymousToPeers, author, createdAt, lastEdit, rawBody, closed, closedBy, closeReason,
     editByLabel, closedByLabel,
   } = comment;
   const intl = useIntl();
@@ -198,6 +198,7 @@ const Comment = ({
           />
           <CommentHeader
             author={author}
+            anonymousPost={Boolean(author && (anonymous || anonymousToPeers))}
             authorLabel={authorLabel}
             abuseFlagged={abuseFlagged}
             closed={closed}

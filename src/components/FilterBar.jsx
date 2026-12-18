@@ -167,7 +167,7 @@ const FilterBar = ({
                   >
                     <ActionItem
                       id="all-groups"
-                      label="All groups"
+                      label={intl.formatMessage(messages.allGroups)}
                       value=""
                       selected={selectedFilters.cohort}
                     />

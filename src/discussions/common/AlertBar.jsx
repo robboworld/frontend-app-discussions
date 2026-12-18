@@ -5,6 +5,7 @@ import { Alert } from '@openedx/paragon';
 
 import { useIntl } from '@edx/frontend-platform/i18n';
 
+import formatReason from './formatReason';
 import messages from '../post-comments/messages';
 import AuthorLabel from './AuthorLabel';
 
@@ -36,7 +37,7 @@ const AlertBar = ({
         >
           {intl.formatMessage(messages.fullStop)}
         </span>
-        {reason && (`${intl.formatMessage(messages.reason)}: ${reason}`)}
+        {reason && (`${intl.formatMessage(messages.reason)}: ${formatReason(intl, reason)}`)}
       </div>
     </Alert>
   );

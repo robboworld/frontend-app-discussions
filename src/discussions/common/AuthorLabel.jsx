@@ -1,4 +1,4 @@
-import React, { useContext, useMemo } from 'react';
+import React, { useContext, useId, useMemo } from 'react';
 import PropTypes from 'prop-types';
 
 import { Icon, OverlayTrigger, Tooltip } from '@openedx/paragon';
@@ -16,6 +16,7 @@ import timeLocale from './time-locale';
 
 const AuthorLabel = ({
   author,
+  anonymousPost,
   authorLabel,
   linkToProfile,
   labelColor,
@@ -26,6 +27,7 @@ const AuthorLabel = ({
 }) => {
   timeago.register('time-locale', timeLocale);
   const intl = useIntl();
+  const anonymousHintId = useId();
   const { courseId, enableInContextSidebar } = useContext(DiscussionContext);
   const { icon, authorLabelMessage } = useMemo(() => getAuthorLabel(intl, authorLabel), [authorLabel]);
 
@@ -51,6 +53,24 @@ const AuthorLabel = ({
 
   const labelContents = useMemo(() => (
     <>
+      {anonymousPost && (
+        <OverlayTrigger
+          placement="top"
+          trigger={['hover', 'focus']}
+          overlay={(
+            <Tooltip id={anonymousHintId}>
+              {intl.formatMessage(messages.anonymousPostHint)}
+            </Tooltip>
+          )}
+        >
+          <span
+            tabIndex={0}
+            className="mr-1.5 text-gray-700 anonymous-post-badge"
+          >
+            {intl.formatMessage(messages.anonymousPostBadge)}
+          </span>
+        </OverlayTrigger>
+      )}
       <OverlayTrigger
         placement={authorToolTip ? 'top' : 'right'}
         overlay={(
@@ -95,7 +115,7 @@ const AuthorLabel = ({
         </span>
       )}
     </>
-  ), [author, authorLabelMessage, authorToolTip, icon, isRetiredUser, postCreatedAt, showTextPrimary, alert]);
+  ), [anonymousPost, anonymousHintId, intl, author, authorLabelMessage, authorToolTip, icon, isRetiredUser, postCreatedAt, showTextPrimary, alert]);
 
   return showUserNameAsLink
     ? (
@@ -117,6 +137,7 @@ const AuthorLabel = ({
 
 AuthorLabel.propTypes = {
   author: PropTypes.string.isRequired,
+  anonymousPost: PropTypes.bool,
   authorLabel: PropTypes.string,
   linkToProfile: PropTypes.bool,
   labelColor: PropTypes.string,
@@ -128,6 +149,7 @@ AuthorLabel.propTypes = {
 
 AuthorLabel.defaultProps = {
   linkToProfile: false,
+  anonymousPost: false,
   authorLabel: null,
   labelColor: '',
   alert: false,

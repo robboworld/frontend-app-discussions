@@ -71,6 +71,11 @@ const Search = () => {
 
   return (
     <SearchField.Advanced
+      screenReaderText={{
+        label: intl.formatMessage(postsMessages.search, { page: camelCase(page) }),
+        submitButton: intl.formatMessage(postsMessages.submitSearch),
+        clearButton: intl.formatMessage(postsMessages.clearSearch),
+      }}
       onClear={onClear}
       onChange={onChange}
       onSubmit={onSubmit}

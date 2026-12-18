@@ -5,6 +5,11 @@ const messages = defineMessages({
     id: 'discussions.app.title',
     defaultMessage: 'Discussions',
   },
+  submitSearch: {
+    id: 'discussions.posts.submitSearch',
+    defaultMessage: 'Submit search',
+    description: 'Accessible name for submitting a search',
+  },
   searchAllPosts: {
     id: 'discussions.posts.actionBar.searchAllPosts',
     defaultMessage: 'Search all posts',

@@ -692,3 +692,9 @@ th, td {
     font-size: 10px;
   }
 }
+
+.anonymous-post-badge {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
