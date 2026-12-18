@@ -7,16 +7,18 @@
  */
 import React from 'react';
 import PropTypes from 'prop-types';
+
 import { getConfig } from '@edx/frontend-platform';
 import { FormattedMessage, useIntl } from '@edx/frontend-platform/i18n';
 import { AppContext } from '@edx/frontend-platform/react';
 
+import RobboNavIcon from './navIcon';
+import RobboNotificationsBell from './notificationsBell';
+import { useStudioCourseUrl } from './platformSwitch';
 import RobboStackBadge from './stackBadge';
 import RobboWhatsNew from './whatsNew';
-import RobboNotificationsBell from './notificationsBell';
+
 import './index.scss';
-import RobboNavIcon from './navIcon';
-import { useStudioCourseUrl } from './platformSwitch';
 
 const MOBILE_COLLAPSE_NAV_QUERY = '(max-width: 767.98px)';
 
@@ -406,83 +408,83 @@ export const RobboFooter = () => {
   const privacyUrl = buildUrl(config.LMS_BASE_URL, '/privacy');
   const tosUrl = buildUrl(config.LMS_BASE_URL, '/tos');
   return (
-  <div className="wrapper wrapper-footer">
-    <footer id="footer" className="robbo-site-footer">
-      <div className="robbo-site-footer__inner">
-        <div className="robbo-footer__main">
-          <div className="robbo-footer__brand-col">
-            <div className="robbo-footer__brand">
-              <span className="robbo-footer__logo" aria-label="ROBBO">
-                ROBBO
-                <sup className="robbo-footer__reg" aria-hidden="true">®</sup>
-              </span>
+    <div className="wrapper wrapper-footer">
+      <footer id="footer" className="robbo-site-footer">
+        <div className="robbo-site-footer__inner">
+          <div className="robbo-footer__main">
+            <div className="robbo-footer__brand-col">
+              <div className="robbo-footer__brand">
+                <span className="robbo-footer__logo" aria-label="ROBBO">
+                  ROBBO
+                  <sup className="robbo-footer__reg" aria-hidden="true">®</sup>
+                </span>
+              </div>
+              <p className="robbo-footer__tagline">ROBBO learning platform</p>
             </div>
-            <p className="robbo-footer__tagline">ROBBO learning platform</p>
-          </div>
-          <nav className="robbo-footer__col" aria-label="Documents">
-            <h2 className="robbo-footer__heading">Documents</h2>
-            <ul className="robbo-footer__links">
-              <li>
-                <a href={privacyUrl}>
-                  Privacy Policy
-                </a>
-              </li>
-              <li>
-                <a href={tosUrl}>
-                  Terms of Service
-                </a>
-              </li>
-            </ul>
-          </nav>
-          <div className="robbo-footer__col robbo-footer__contacts-col">
-            <h2 className="robbo-footer__heading">Contacts</h2>
-            <ul className="robbo-footer__contacts-list">
-              <li className="robbo-footer__contacts-item">
-                <span className="robbo-footer__contacts-icon" aria-hidden="true">
-                  <FooterMailIcon />
-                </span>
-                <a
-                  className="robbo-footer__contacts-link"
-                  href="mailto:info@robbo.world"
-                  aria-label="Email: info@robbo.world"
-                >
-                  info@robbo.world
-                </a>
-              </li>
-              <li className="robbo-footer__contacts-item">
-                <span className="robbo-footer__contacts-icon" aria-hidden="true">
-                  <FooterGlobeIcon />
-                </span>
-                <a
-                  className="robbo-footer__contacts-link"
-                  href="https://robbo.world"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Our website: robbo.world"
-                >
-                  robbo.world
-                </a>
-              </li>
-              <li className="robbo-footer__contacts-item">
-                <span className="robbo-footer__contacts-icon" aria-hidden="true">
-                  <FooterSupportIcon />
-                </span>
-                <a
-                  className="robbo-footer__contacts-link"
-                  href="https://support.robbo.world/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Support: support.robbo.world"
-                >
-                  support.robbo.world
-                </a>
-              </li>
-            </ul>
+            <nav className="robbo-footer__col" aria-label="Documents">
+              <h2 className="robbo-footer__heading">Documents</h2>
+              <ul className="robbo-footer__links">
+                <li>
+                  <a href={privacyUrl}>
+                    Privacy Policy
+                  </a>
+                </li>
+                <li>
+                  <a href={tosUrl}>
+                    Terms of Service
+                  </a>
+                </li>
+              </ul>
+            </nav>
+            <div className="robbo-footer__col robbo-footer__contacts-col">
+              <h2 className="robbo-footer__heading">Contacts</h2>
+              <ul className="robbo-footer__contacts-list">
+                <li className="robbo-footer__contacts-item">
+                  <span className="robbo-footer__contacts-icon" aria-hidden="true">
+                    <FooterMailIcon />
+                  </span>
+                  <a
+                    className="robbo-footer__contacts-link"
+                    href="mailto:info@robbo.world"
+                    aria-label="Email: info@robbo.world"
+                  >
+                    info@robbo.world
+                  </a>
+                </li>
+                <li className="robbo-footer__contacts-item">
+                  <span className="robbo-footer__contacts-icon" aria-hidden="true">
+                    <FooterGlobeIcon />
+                  </span>
+                  <a
+                    className="robbo-footer__contacts-link"
+                    href="https://robbo.world"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Our website: robbo.world"
+                  >
+                    robbo.world
+                  </a>
+                </li>
+                <li className="robbo-footer__contacts-item">
+                  <span className="robbo-footer__contacts-icon" aria-hidden="true">
+                    <FooterSupportIcon />
+                  </span>
+                  <a
+                    className="robbo-footer__contacts-link"
+                    href="https://support.robbo.world/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Support: support.robbo.world"
+                  >
+                    support.robbo.world
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
-    </footer>
-  </div>
+      </footer>
+    </div>
   );
 };
 

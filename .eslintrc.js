@@ -4,6 +4,15 @@ module.exports = createConfig(
   'eslint',
   {
     plugins: ['simple-import-sort'],
+    // Match the import groups in the shared ROBBO error module synced across MFEs.
+    overrides: [{
+      files: ['src/robbo-errors/**/*.{js,jsx}'],
+      rules: {
+        'simple-import-sort/imports': [
+          'error', { groups: [['^react$'], ['^@?\\w'], ['^\\.', '^\\u0000']] },
+        ],
+      },
+    }],
     rules: {
       'import/no-extraneous-dependencies': 'off',
       'react-hooks/exhaustive-deps': 'off',

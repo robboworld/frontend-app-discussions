@@ -6,8 +6,8 @@ import { useSelector } from 'react-redux';
 
 import { useIntl } from '@edx/frontend-platform/i18n';
 
-import { getLocalizedCourseTabTitle } from './courseTabTitleMessages';
 import Tabs from './tabs/Tabs';
+import { getLocalizedCourseTabTitle } from './courseTabTitleMessages';
 import messages from './messages';
 
 import './navBar.scss';
