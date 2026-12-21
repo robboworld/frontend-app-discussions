@@ -31,7 +31,8 @@ const Post = ({ handleAddResponseButton }) => {
   const { enableInContextSidebar, postId } = useContext(DiscussionContext);
   const {
     topicId, abuseFlagged, closed, pinned, voted, hasEndorsed, following, closedBy, voteCount, groupId, groupName,
-    closeReason, authorLabel, anonymous, anonymousToPeers, type: postType, author, title, createdAt, renderedBody, lastEdit, editByLabel,
+    closeReason, authorLabel, anonymous, anonymousToPeers, type: postType,
+    author, title, createdAt, renderedBody, lastEdit, editByLabel,
     closedByLabel,
   } = useSelector(selectThread(postId));
   const intl = useIntl();

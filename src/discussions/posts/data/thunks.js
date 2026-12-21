@@ -1,10 +1,10 @@
 import { camelCaseObject } from '@edx/frontend-platform';
 import { logError } from '@edx/frontend-platform/logging';
 
+import { refreshReportCount } from '../../../components/NavigationBar/data/thunks';
 import {
   PostsStatusFilter, ThreadType,
 } from '../../../data/constants';
-import { refreshReportCount } from '../../../components/NavigationBar/data/thunks';
 import { describeError } from '../../../robbo-errors';
 import { getHttpErrorStatus } from '../../utils';
 import {

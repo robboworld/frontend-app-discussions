@@ -13,8 +13,8 @@ import { useSelector } from 'react-redux';
 
 import { useIntl } from '@edx/frontend-platform/i18n';
 
-import { selectModerationSettings } from '../../data/selectors';
 import formatReason from '../../common/formatReason';
+import { selectModerationSettings } from '../../data/selectors';
 import messages from './messages';
 
 const ClosePostReasonModal = ({

@@ -4,6 +4,7 @@
  * Part of the Robbo Open edX MFE overrides. See NOTICE at repository root.
  */
 import React from 'react';
+
 import { render, screen, waitFor } from '@testing-library/react';
 
 import HTMLLoader from './HTMLLoader';
