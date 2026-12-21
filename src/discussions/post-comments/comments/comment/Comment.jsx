@@ -42,7 +42,8 @@ const Comment = ({
   const comment = useSelector(selectCommentOrResponseById(commentId));
   const {
     id, parentId, childCount, abuseFlagged, endorsed, threadId, endorsedAt, endorsedBy, endorsedByLabel, renderedBody,
-    voted, following, voteCount, authorLabel, anonymous, anonymousToPeers, author, createdAt, lastEdit, rawBody, closed, closedBy, closeReason,
+    voted, following, voteCount, authorLabel, anonymous, anonymousToPeers,
+    author, createdAt, lastEdit, rawBody, closed, closedBy, closeReason,
     editByLabel, closedByLabel,
   } = comment;
   const intl = useIntl();

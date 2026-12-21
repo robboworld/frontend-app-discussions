@@ -17,6 +17,7 @@ import PostPreviewPanel from '../../../../components/PostPreviewPanel';
 import useDispatchWithState from '../../../../data/hooks';
 import { RobboErrorNotice } from '../../../../robbo-errors';
 import DiscussionContext from '../../../common/context';
+import formatReason from '../../../common/formatReason';
 import {
   selectModerationSettings,
   selectUserHasModerationPrivileges,
@@ -27,7 +28,6 @@ import { extractContent, formikCompatibleHandler, isFormikFieldInvalid } from '.
 import { useDraftContent } from '../../data/hooks';
 import { setDraftComments, setDraftResponses } from '../../data/slices';
 import { addComment, editComment } from '../../data/thunks';
-import formatReason from '../../../common/formatReason';
 import messages from '../../messages';
 
 const CommentEditor = ({

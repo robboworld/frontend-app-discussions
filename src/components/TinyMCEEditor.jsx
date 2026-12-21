@@ -11,9 +11,9 @@ import { useIntl } from '@edx/frontend-platform/i18n';
 
 import { MAX_UPLOAD_FILE_SIZE } from '../data/constants';
 import messages from '../discussions/messages';
-import ruEditor from './robboTinyMceRu';
 import { uploadFile } from '../discussions/posts/data/api';
 import { describeCode, describeError, inlineText } from '../robbo-errors';
+import ruEditor from './robboTinyMceRu';
 
 import 'tinymce/plugins/code';
 // Theme

@@ -63,12 +63,12 @@ const AuthorLabel = ({
             </Tooltip>
           )}
         >
-          <span
-            tabIndex={0}
-            className="mr-1.5 text-gray-700 anonymous-post-badge"
+          <button
+            type="button"
+            className="mr-1.5 text-gray-700 anonymous-post-badge border-0 bg-transparent p-0"
           >
             {intl.formatMessage(messages.anonymousPostBadge)}
-          </span>
+          </button>
         </OverlayTrigger>
       )}
       <OverlayTrigger
@@ -115,7 +115,10 @@ const AuthorLabel = ({
         </span>
       )}
     </>
-  ), [anonymousPost, anonymousHintId, intl, author, authorLabelMessage, authorToolTip, icon, isRetiredUser, postCreatedAt, showTextPrimary, alert]);
+  ), [
+    anonymousPost, anonymousHintId, intl, author, authorLabelMessage, authorToolTip, icon,
+    isRetiredUser, postCreatedAt, showTextPrimary, alert,
+  ]);
 
   return showUserNameAsLink
     ? (

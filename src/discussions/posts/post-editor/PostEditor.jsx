@@ -25,6 +25,7 @@ import { RobboErrorNotice } from '../../../robbo-errors';
 import selectCourseCohorts from '../../cohorts/data/selectors';
 import fetchCourseCohorts from '../../cohorts/data/thunks';
 import DiscussionContext from '../../common/context';
+import formatReason from '../../common/formatReason';
 import { useCurrentDiscussionTopic } from '../../data/hooks';
 import {
   selectAnonymousPostingConfig,
@@ -49,7 +50,6 @@ import {
 import { hidePostEditor } from '../data';
 import { selectThread } from '../data/selectors';
 import { createNewThread, fetchThread, updateExistingThread } from '../data/thunks';
-import formatReason from '../../common/formatReason';
 import messages from './messages';
 import PostTypeCard from './PostTypeCard';
 

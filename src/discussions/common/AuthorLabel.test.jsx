@@ -21,7 +21,14 @@ let store;
 let axiosMock;
 let container;
 
-function renderComponent(author, authorLabel, linkToProfile, labelColor, enableInContextSidebar, anonymousPost = false) {
+function renderComponent(
+  author,
+  authorLabel,
+  linkToProfile,
+  labelColor,
+  enableInContextSidebar,
+  anonymousPost = false,
+) {
   const wrapper = render(
     <IntlProvider locale="en">
       <AppProvider store={store}>
@@ -62,8 +69,8 @@ describe('Author label', () => {
 
   it('explains the anonymous badge on hover and keyboard focus', async () => {
     renderComponent('test_author', null, false, '', false, true);
-    const badge = screen.getByText('Anonymous post');
-    expect(badge).toHaveAttribute('tabindex', '0');
+    const badge = screen.getByRole('button', { name: 'Anonymous post' });
+    expect(badge.tabIndex).toBe(0);
     fireEvent.mouseOver(badge);
     expect(await screen.findByRole('tooltip')).toHaveTextContent('hide their name');
     fireEvent.mouseOut(badge);

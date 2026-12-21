@@ -1,4 +1,5 @@
 import ru from 'timeago.js/lib/lang/ru';
+
 import { getLocale } from '@edx/frontend-platform/i18n';
 
 export default function timeLocale(number, index, totalSec) {
